@@ -51,7 +51,6 @@ export default [
 	{
 		...pluginStylistic.configs.recommended,
 		rules: {
-			'@stylistic/array-bracket-spacing': ['warn', 'never'], // Disable spaces in square brackets for array notation
 			'@stylistic/arrow-parens': ['warn', 'as-needed'],
 			'@stylistic/block-spacing': ['warn', 'always'], // Force expand single-line function defs
 			'@stylistic/indent': ['warn', 'tab', { // Force tab indents
@@ -59,7 +58,20 @@ export default [
 			}],
 			'@stylistic/indent-binary-ops': ['warn', 'tab'], // Indent multi-line binary operators line &&, ||
 			'@stylistic/linebreak-style': ['warn', 'unix'],
-			'@stylistic/object-curly-spacing': ['warn', 'never'], // Disable spaces in object notation / imports
+			'@stylistic/list-style': ['warn', {
+				empty: 'never',
+				multiLine: {
+					minItems: 1,
+				},
+				overrides: {
+					ArrayExpression: {singleLine: {spacing: 'never'}},
+					ImportAttributes: {singleLine: {spacing: 'never'}},
+					ImportDeclaration: {singleLine: {spacing: 'never'}},
+					FunctionDeclaration: {singleLine: {spacing: 'never'}},
+					FunctionExpression: {singleLine: {spacing: 'never'}},
+					ObjectExpression: {singleLine: {spacing: 'never'}},
+				},
+			}],
 		},
 	},
 	// }}}
@@ -97,6 +109,7 @@ export default [
 			'unicorn/no-array-for-each': ['off'],
 			'unicorn/no-array-reduce': ['off'],
 			'unicorn/no-await-expression-member': ['off'], // There is nothing wrong with `(await thing).prop`
+			'unicorn/no-computed-property-existence-check': ['off'], // Can't use dynamic lookups with this enabled e.g. `foo[bar]`
 			'unicorn/no-empty-file': ['off'], // Breaks interface files + schema files with just JSDoc
 			'unicorn/no-for-each': ['off'], // Utterly wrong when chaining array handling
 			'unicorn/no-magic-array-flat-depth': ['warn'],
